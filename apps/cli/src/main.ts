@@ -2,6 +2,7 @@
 import 'dotenv/config';
 import { Command } from 'commander';
 import { initCommand } from './commands/init';
+import { wikiCommand } from './commands/wiki';
 import { loginCommand } from './commands/login';
 import { recordCommand } from './commands/record';
 import { queryCommand } from './commands/query';
@@ -16,6 +17,7 @@ program
   .version('0.1.0');
 
 initCommand(program);
+wikiCommand(program);
 loginCommand(program);
 recordCommand(program);
 queryCommand(program);
