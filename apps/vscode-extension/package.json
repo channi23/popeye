@@ -1,0 +1,50 @@
+{
+  "name": "popeye",
+  "displayName": "Popeye — AI Prompt Tracker",
+  "description": "Track which AI prompt generated which code file. See prompt history inline.",
+  "version": "0.1.0",
+  "publisher": "popeye",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "popeye.recordFile",
+        "title": "Popeye: Record this file"
+      },
+      {
+        "command": "popeye.queryFile",
+        "title": "Popeye: Who wrote this file?"
+      },
+      {
+        "command": "popeye.init",
+        "title": "Popeye: Setup (login + project)"
+      }
+    ],
+    "configuration": {
+      "title": "Popeye",
+      "properties": {
+        "popeye.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Popeye API base URL"
+        },
+        "popeye.autoPromptOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask to record file when you save a new/changed file"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "esbuild": "*"
+  }
+}

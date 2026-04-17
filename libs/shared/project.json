@@ -1,0 +1,18 @@
+{
+  "name": "shared",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/src",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared",
+        "tsConfig": "libs/shared/tsconfig.json",
+        "main": "libs/shared/src/index.ts",
+        "assets": [],
+        "generatePackageJson": false
+      }
+    }
+  }
+}
